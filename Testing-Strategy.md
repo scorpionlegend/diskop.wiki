@@ -55,7 +55,11 @@ Crashes and hangs become regression fixtures. Fuzzing runs on nightly in a separ
 
 ### Synthetic fixtures
 
-Preferred for unit and malformed tests. Test builders construct minimal valid MBR, GPT, ISO 9660, UDF, VHD, VHDX, QCOW2, and WIM structures in memory or in temporary files. Synthetic fixtures are reviewable, tiny, and license-free.
+Preferred for unit and malformed tests. Shared builders live in
+`tests/common/mod.rs` and construct minimal MBR, GPT, ISO 9660, UDF, VHD,
+VHDX, QCOW2, and WIM structures in memory or in temporary files. They are
+reviewable, tiny, and license-free. Committed fixtures follow
+`testdata/README.md`.
 
 ### Real-world fixtures
 

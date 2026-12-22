@@ -37,6 +37,12 @@ diskop/
 │   ├── partition/
 │   │   └── mod.rs
 │   └── volume.rs
+├── testdata/
+│   └── README.md
+├── tests/
+│   ├── common/
+│   │   └── mod.rs
+│   └── fixtures.rs
 ├── .gitignore
 ├── Cargo.toml
 ├── CONTRIBUTING.md

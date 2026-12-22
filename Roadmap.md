@@ -83,7 +83,7 @@ abstractions and RAW support pending)
 - [x] Implement the RAW container: open, inspect, and block access.
 - [x] Implement detection foundations: signature registry, conservative
       probing, and explicit ambiguity results.
-- [ ] Add synthetic fixture builders and `testdata/README.md` with the
+- [x] Add synthetic fixture builders and `testdata/README.md` with the
       fixture policy.
 - [ ] Add the first fuzz target covering detection and RAW reads.
 

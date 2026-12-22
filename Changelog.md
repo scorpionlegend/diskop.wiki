@@ -30,6 +30,9 @@ Notable changes to Diskop. The format follows
 - Format detection foundations: fixed-offset signature registry, built-in
   WIM/VHD/VHDX/QCOW2/ISO 9660/UDF probes, conservative probing, and explicit
   `Detection::{Unique, Ambiguous, Unknown}` results.
+- Shared synthetic fixture builders for integration tests, plus
+  `testdata/README.md` documenting fixture provenance, licensing, size, and
+  the no-silent-skip policy.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.
