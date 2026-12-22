@@ -55,8 +55,11 @@ The universal source abstraction:
 
 - offsets are `u64`, lengths are `usize`;
 - reads take `&self`, so multiple views can share one source;
-- short reads are possible and are documented explicitly;
-- every source reports its length when known;
+- the trait is object safe and requires `Send + Sync`, so sources can be
+  type-erased and shared across threads;
+- short reads are possible by contract; `read_exact_at` fills buffers and
+  retries interrupted operations;
+- length reporting is optional (`Option<u64>`): unknown is not empty;
 - sub-range, buffered, and limited adapters wrap other sources.
 
 File-backed and memory-backed implementations are planned for Phase 1. On

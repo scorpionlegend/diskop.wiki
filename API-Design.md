@@ -2,8 +2,8 @@
 
 This page records the API principles and the current interface sketch. It is
 a proposal: Phase 1 of the [Roadmap](Roadmap) freezes the first public API.
-The error model is implemented (`src/error.rs`); the remaining interfaces are
-not.
+The error model and the `ReadAt` trait are implemented (`src/error.rs`,
+`src/io/read_at.rs`); the remaining interfaces are not.
 
 ## Principles
 
@@ -29,8 +29,8 @@ not.
 The following is illustrative, not final.
 
 ```rust
-/// Random-access byte source.
-pub trait ReadAt {
+/// Random-access byte source. Object safe and thread safe.
+pub trait ReadAt: Send + Sync {
     /// Total length in bytes, when known.
     fn len(&self) -> Option<u64>;
 
@@ -40,8 +40,30 @@ pub trait ReadAt {
     fn is_empty(&self) -> bool {
         self.len() == Some(0)
     }
+
+    /// Fills `buf`, retrying short reads and `Interrupted`.
+    fn read_exact_at(&self, offset: u64, buf: &mut [u8]) -> std::io::Result<()> {
+        // provided implementation
+    }
 }
 ```
+
+### `ReadAt` decisions
+
+- **Object safety:** required and tested. No generic methods, no associated
+  types, `&self` receivers, and provided helpers. `Box<dyn ReadAt>`,
+  `Arc<dyn ReadAt>`, and `&dyn ReadAt` work.
+- **Short reads:** `read_at` may return fewer bytes than requested for any
+  reason, not only at EOF. `read_exact_at` loops until the buffer is full,
+  retries `Interrupted`, reports `UnexpectedEof` on early end, `InvalidInput`
+  on offset overflow, and `InvalidData` if an implementation over-reports.
+- **Length reporting:** `len` returns `Option<u64>`; `None` means unknown, not
+  empty. `is_empty` is true only for a known zero length.
+- **Thread safety:** `ReadAt: Send + Sync`. Reads take `&self`, so a single
+  source can serve concurrent views; caching implementations must synchronize
+  their own state.
+- **No cursor:** the trait does not extend `Read + Seek`. A cursor adapter can
+  be layered on top when needed.
 
 Open options and limits:
 
@@ -132,20 +154,16 @@ These require a written decision in Phase 1:
 - **`dyn` versus generic sources.** `Box<dyn ReadAt>` keeps signatures small;
   generics avoid dispatch and enable inlining. A hybrid is likely: generic
   constructors, type-erased storage.
-- **`Send + Sync` bounds.** Should `ReadAt` require them so `Image` is
-  thread-safe? Most sources can satisfy them, but the bound restricts custom
-  implementations.
 - **Hybrid ISO/UDF detection.** Return a set of layers, a primary format plus
   alternatives, or require an explicit override?
 - **Format-specific metadata.** Closed non-exhaustive enum versus capability
   accessors.
 - **Path representation.** Byte components with per-format rules versus a
   normalized Unicode path.
-- **Short-read semantics.** Whether `read_at` must fill the buffer unless EOF
-  or may return short reads at any time. The safer contract is "may return
-  short reads"; helpers provide exact reads.
 - **Resolved:** error handling is hand-written with no dependency (see the
-  error model above).
+  error model above), and `ReadAt` is object safe with `Send + Sync` bounds,
+  short-read semantics, and optional length reporting (see the decisions
+  above).
 
 ## Stability
 

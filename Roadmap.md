@@ -69,7 +69,7 @@ abstractions and RAW support pending)
 - [x] Define the shared `Error` type and `Result` alias with context
       categories (I/O, malformed image, unsupported, limit exceeded, invalid
       argument).
-- [ ] Design and document the `ReadAt` trait: object safety, short-read
+- [x] Design and document the `ReadAt` trait: object safety, short-read
       semantics, length reporting, and thread-safety bounds.
 - [ ] Implement file-backed `ReadAt` using positional reads on Windows and
       Unix.

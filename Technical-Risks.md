@@ -61,8 +61,8 @@ and missing parents still need bounds and tests.
 
 ## Open decisions
 
-- Type-erased versus generic `ReadAt` sources.
-- `Send + Sync` requirements on sources.
+- Whether public constructors stay generic while internal storage is
+  type-erased (`ReadAt` itself is object safe).
 - Hybrid ISO/UDF detection result shape.
 - Format-specific metadata representation.
 - VHDX dirty-log behavior.

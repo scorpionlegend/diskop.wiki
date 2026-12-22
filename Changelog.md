@@ -11,6 +11,9 @@ Notable changes to Diskop. The format follows
 - Shared `Error` type and `Result` alias with contextual categories (I/O,
   malformed image, unsupported, limit exceeded, invalid argument), optional
   offsets, and no external dependencies.
+- `ReadAt` random-access byte-source trait: object safe, `Send + Sync`,
+  optional length reporting, short-read semantics, and the
+  `read_exact_at`/`is_empty` helpers.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.
