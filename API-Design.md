@@ -164,6 +164,39 @@ pub trait FileTree {
   (512 bytes by default), and trailing bytes shorter than a block remain
   readable as bytes.
 
+### Detection
+
+```rust
+pub enum Detection {
+    Unique(ImageFormat),
+    Ambiguous(Vec<ImageFormat>),
+    Unknown,
+}
+
+pub struct SignatureRegistry { /* ... */ }
+
+impl SignatureRegistry {
+    pub fn builtin() -> Self;
+    pub fn empty() -> Self;
+    pub fn register(&mut self, signature: Signature);
+    pub fn probe<S: ReadAt + ?Sized>(&self, source: &S) -> Result<Detection>;
+}
+
+pub fn detect<S: ReadAt + ?Sized>(source: &S) -> Result<Detection>;
+```
+
+- Matching is fixed-offset magic probing; a match is evidence, not proof.
+  Opening a container performs structural validation.
+- Ambiguity is preserved in `Detection::Ambiguous` rather than resolved by an
+  invented priority order. Candidate order follows registration order and is
+  deduplicated.
+- RAW is never inferred: it has no signature, so the caller selects it.
+- `Offset::FromEnd` signatures require a source that reports its length.
+- WIM and ESD share the WIM magic; ESD classification comes from metadata
+  later, not from a separate signature.
+- UDF is probed at the volume recognition sequence's NSR slots, so hybrid
+  ISO/UDF images report both candidates.
+
 Backing images are resolved by the caller:
 
 ```rust
@@ -216,16 +249,15 @@ These require a written decision in Phase 1:
 - **`dyn` versus generic sources.** `Box<dyn ReadAt>` keeps signatures small;
   generics avoid dispatch and enable inlining. A hybrid is likely: generic
   constructors, type-erased storage.
-- **Hybrid ISO/UDF detection.** Return a set of layers, a primary format plus
-  alternatives, or require an explicit override?
 - **Format-specific metadata.** Closed non-exhaustive enum versus capability
   accessors.
 - **Path representation.** Byte components with per-format rules versus a
   normalized Unicode path.
 - **Resolved:** error handling is hand-written with no dependency (see the
-  error model above), and `ReadAt` is object safe with `Send + Sync` bounds,
+  error model above); `ReadAt` is object safe with `Send + Sync` bounds,
   short-read semantics, and optional length reporting (see the decisions
-  above).
+  above); and detection preserves ambiguity in `Detection::Ambiguous` instead
+  of choosing a layer.
 
 ## Stability
 

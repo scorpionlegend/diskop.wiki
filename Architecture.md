@@ -151,7 +151,7 @@ for cycles.
   unsupported feature, limit exceeded, invalid argument) and context.
 - **Limits** - one configuration object threaded through every parser.
 - **Detection** - conservative probes that never prefer a guess over an
-  error.
+  explicit `Unique`, `Ambiguous`, or `Unknown` result.
 - **Documentation** - every public item is documented; format quirks are
   recorded in this Wiki.
 

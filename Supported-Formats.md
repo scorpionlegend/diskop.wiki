@@ -153,5 +153,6 @@ than one format:
 - **RAW** can contain any other format's bytes at an offset.
 
 The API must therefore allow a caller to select an explicit format or layer
-instead of forcing a single lossy answer. This is an open design point in
+instead of forcing a single lossy answer. Detection returns
+`Detection::Ambiguous` for such images and the caller selects the layer; see
 [API Design](API-Design).

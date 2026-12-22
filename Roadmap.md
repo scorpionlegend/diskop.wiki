@@ -81,7 +81,7 @@ abstractions and RAW support pending)
       decompression.
 - [x] Define common `Image`, `ImageMetadata`, and `ImageFormat` vocabulary.
 - [x] Implement the RAW container: open, inspect, and block access.
-- [ ] Implement detection foundations: signature registry, conservative
+- [x] Implement detection foundations: signature registry, conservative
       probing, and explicit ambiguity results.
 - [ ] Add synthetic fixture builders and `testdata/README.md` with the
       fixture policy.

@@ -27,6 +27,9 @@ Notable changes to Diskop. The format follows
   object-safe `Image` trait.
 - RAW/IMG container (`RawImage`) with metadata inspection, byte access, and
   block access, plus the object-safe `BlockDevice` capability trait.
+- Format detection foundations: fixed-offset signature registry, built-in
+  WIM/VHD/VHDX/QCOW2/ISO 9660/UDF probes, conservative probing, and explicit
+  `Detection::{Unique, Ambiguous, Unknown}` results.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.
