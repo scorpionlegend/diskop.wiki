@@ -64,8 +64,8 @@ The universal source abstraction:
 
 The file-backed implementation (`FileSource`) uses positional reads:
 `pread` on Unix and offset-based `NtReadFile` on Windows. That is the only
-platform-specific code in the core. Memory-backed sources and I/O adapters are
-planned.
+platform-specific code in the core. Memory-backed sources are implemented for
+`&[u8]`, `Vec<u8>`, and shared `Arc` buffers; I/O adapters are planned.
 
 ### `Image` - an opened container
 

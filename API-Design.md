@@ -68,6 +68,10 @@ pub trait ReadAt: Send + Sync {
   length at open and uses positional reads (`pread` on Unix, offset-based
   `NtReadFile` via `seek_read` on Windows). It is available on Windows and
   Unix, where positional I/O exists.
+- **Memory-backed sources:** `ReadAt` is implemented for `&[u8]`, `Vec<u8>`,
+  `Arc<[u8]>`, and `Arc<Vec<u8>>`; reads are bounds-checked copies. Because
+  slices and vectors have inherent `len`/`is_empty` methods, use
+  `ReadAt::len(&value)` when the trait result matters.
 
 Open options and limits:
 

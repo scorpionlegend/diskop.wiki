@@ -16,6 +16,8 @@ Notable changes to Diskop. The format follows
   `read_exact_at`/`is_empty` helpers.
 - File-backed `ReadAt` source (`FileSource`) using positional reads on Windows
   and Unix, with a length captured at open and cross-platform tests.
+- Memory-backed `ReadAt` implementations for `&[u8]`, `Vec<u8>`, `Arc<[u8]>`,
+  and `Arc<Vec<u8>>`.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

@@ -73,7 +73,7 @@ abstractions and RAW support pending)
       semantics, length reporting, and thread-safety bounds.
 - [x] Implement file-backed `ReadAt` using positional reads on Windows and
       Unix.
-- [ ] Implement memory-backed `ReadAt` for `&[u8]`, `Vec<u8>`, and shared
+- [x] Implement memory-backed `ReadAt` for `&[u8]`, `Vec<u8>`, and shared
       buffers.
 - [ ] Implement a sub-range/limited adapter and a `read_exact_at` helper.
 - [ ] Define `Limits` with conservative defaults for metadata bytes,
