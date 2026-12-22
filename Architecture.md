@@ -62,9 +62,10 @@ The universal source abstraction:
 - length reporting is optional (`Option<u64>`): unknown is not empty;
 - sub-range, buffered, and limited adapters wrap other sources.
 
-File-backed and memory-backed implementations are planned for Phase 1. On
-Windows and Unix the file implementation uses the platform's positional read
-APIs; that is the only platform-specific code in the core.
+The file-backed implementation (`FileSource`) uses positional reads:
+`pread` on Unix and offset-based `NtReadFile` on Windows. That is the only
+platform-specific code in the core. Memory-backed sources and I/O adapters are
+planned.
 
 ### `Image` - an opened container
 

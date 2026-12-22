@@ -64,6 +64,10 @@ pub trait ReadAt: Send + Sync {
   their own state.
 - **No cursor:** the trait does not extend `Read + Seek`. A cursor adapter can
   be layered on top when needed.
+- **File-backed source:** `FileSource::open`/`from_file` captures the file
+  length at open and uses positional reads (`pread` on Unix, offset-based
+  `NtReadFile` via `seek_read` on Windows). It is available on Windows and
+  Unix, where positional I/O exists.
 
 Open options and limits:
 

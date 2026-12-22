@@ -71,7 +71,7 @@ abstractions and RAW support pending)
       argument).
 - [x] Design and document the `ReadAt` trait: object safety, short-read
       semantics, length reporting, and thread-safety bounds.
-- [ ] Implement file-backed `ReadAt` using positional reads on Windows and
+- [x] Implement file-backed `ReadAt` using positional reads on Windows and
       Unix.
 - [ ] Implement memory-backed `ReadAt` for `&[u8]`, `Vec<u8>`, and shared
       buffers.

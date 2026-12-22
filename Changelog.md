@@ -14,6 +14,8 @@ Notable changes to Diskop. The format follows
 - `ReadAt` random-access byte-source trait: object safe, `Send + Sync`,
   optional length reporting, short-read semantics, and the
   `read_exact_at`/`is_empty` helpers.
+- File-backed `ReadAt` source (`FileSource`) using positional reads on Windows
+  and Unix, with a length captured at open and cross-platform tests.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

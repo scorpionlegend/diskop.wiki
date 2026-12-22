@@ -27,6 +27,7 @@ diskop/
 │   ├── image.rs
 │   ├── io/
 │   │   ├── mod.rs
+│   │   ├── file.rs
 │   │   └── read_at.rs
 │   ├── lib.rs
 │   ├── limits.rs
