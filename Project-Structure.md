@@ -36,7 +36,8 @@ diskop/
 ├── Cargo.toml
 ├── CONTRIBUTING.md
 ├── LICENSE
-└── README.md
+├── README.md
+└── SECURITY.md
 ```
 
 The crate builds as an empty, documented skeleton. No format parsers exist
