@@ -8,7 +8,7 @@ phase references are mirrored in the [Roadmap](Roadmap).
 
 | Format | Container kind | Block access | File access | Writing | Status |
 | --- | --- | --- | --- | --- | --- |
-| RAW / IMG | Unstructured byte stream | Yes | No (filesystem-dependent) | Future, simple | Planned (Phase 1) |
+| RAW / IMG | Unstructured byte stream | Yes | No (filesystem-dependent) | Future, simple | Implemented (Phase 1) |
 | VHD | Virtual disk | Yes | No | Investigate | Planned (Phase 3) |
 | VHDX | Virtual disk | Yes | No | Investigate | Planned (Phase 3) |
 | QCOW2 | Virtual disk | Yes | No | Investigate | Planned (Phase 4) |
@@ -31,6 +31,12 @@ detection is a fallback: it is chosen only when the caller asks for it or when
 no structured format matches and the content is plausibly a disk. RAW is the
 first format implemented because it exercises the `ReadAt` and block-device
 core without format-specific parsing.
+
+Implemented as `RawImage`: byte access through `ReadAt`, metadata through
+`Image`, and block access through `BlockDevice` with a configurable block
+size (512 bytes by default; use 2048 for optical images or 4096 for 4 KB
+disks). Trailing bytes shorter than one block remain readable as bytes but are
+not addressable as blocks.
 
 ### VHD (Virtual Hard Disk)
 

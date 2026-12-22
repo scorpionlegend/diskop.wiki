@@ -83,9 +83,11 @@ space.
 
 ### `BlockDevice` - virtual block access
 
-A flat sequence of fixed-size blocks over an image or partition. It translates
-logical block addresses into byte ranges and enforces bounds. Implementations
-exist for whole images and for partitions.
+A flat sequence of fixed-size blocks over an image or partition.
+`BlockDevice` extends `ReadAt` with a non-zero block size and a block count;
+`read_block` translates a logical block address into a byte range and
+validates the buffer length and address before reading. `RawImage` implements
+it; partition-backed devices are planned.
 
 ### `PartitionTable` and `Volume`
 

@@ -21,7 +21,8 @@ diskop/
 ├── src/
 │   ├── block.rs
 │   ├── containers/
-│   │   └── mod.rs
+│   │   ├── mod.rs
+│   │   └── raw.rs
 │   ├── detect.rs
 │   ├── error.rs
 │   ├── image.rs

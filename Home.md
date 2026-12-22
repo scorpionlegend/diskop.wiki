@@ -16,7 +16,7 @@ planning location. The repository is at
 | Kind | Library crate |
 | License | MIT |
 | Platforms | Windows, Linux, macOS |
-| Status | Early development - foundation only, no formats implemented |
+| Status | Early development - foundation and RAW container implemented |
 
 ## Documentation index
 
@@ -46,6 +46,5 @@ planning location. The repository is at
 
 ## Status
 
-The project structure, CI, contribution guidelines, and roadmap are
-established. No image-format parsers are implemented yet. Development follows
-the phases in the [Roadmap](Roadmap).
+The project foundation, CI, contribution guidelines, and the RAW/IMG
+container are established. Other formats follow the [Roadmap](Roadmap).

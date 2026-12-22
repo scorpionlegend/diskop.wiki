@@ -25,6 +25,8 @@ Notable changes to Diskop. The format follows
   decompression.
 - Common image vocabulary: `ImageFormat`, `ImageMetadata`, and the
   object-safe `Image` trait.
+- RAW/IMG container (`RawImage`) with metadata inspection, byte access, and
+  block access, plus the object-safe `BlockDevice` capability trait.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

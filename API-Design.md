@@ -129,10 +129,13 @@ pub trait Image: Send + Sync {
     // fn file_tree(&self) -> Result<&dyn FileTree, Unsupported>;
 }
 
-pub trait BlockDevice {
+pub trait BlockDevice: ReadAt {
     fn block_size(&self) -> u32;
     fn block_count(&self) -> u64;
-    fn read_block(&self, lba: u64, buf: &mut [u8]) -> Result<(), Error>;
+
+    fn read_block(&self, lba: u64, buf: &mut [u8]) -> std::io::Result<()> {
+        // validates block size, buffer length, and LBA range
+    }
 }
 
 pub trait FileTree {
@@ -155,6 +158,11 @@ pub trait FileTree {
 - `Image` does not extend `ReadAt`: not every container is a flat byte
   address space (WIM is an archive), and block access is a capability, not a
   universal property.
+- `BlockDevice` extends `ReadAt` with a non-zero block size and a block
+  count. `read_block` validates the LBA and buffer length; this layer uses
+  `std::io::Error`. RAW images implement it with a caller-selected block size
+  (512 bytes by default), and trailing bytes shorter than a block remain
+  readable as bytes.
 
 Backing images are resolved by the caller:
 

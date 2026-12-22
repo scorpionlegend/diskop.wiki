@@ -80,7 +80,7 @@ abstractions and RAW support pending)
       allocations, entries, recursion depth, backing-chain depth, and
       decompression.
 - [x] Define common `Image`, `ImageMetadata`, and `ImageFormat` vocabulary.
-- [ ] Implement the RAW container: open, inspect, and block access.
+- [x] Implement the RAW container: open, inspect, and block access.
 - [ ] Implement detection foundations: signature registry, conservative
       probing, and explicit ambiguity results.
 - [ ] Add synthetic fixture builders and `testdata/README.md` with the
