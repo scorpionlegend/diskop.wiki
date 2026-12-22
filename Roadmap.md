@@ -76,7 +76,7 @@ abstractions and RAW support pending)
 - [x] Implement memory-backed `ReadAt` for `&[u8]`, `Vec<u8>`, and shared
       buffers.
 - [x] Implement a sub-range/limited adapter and a `read_exact_at` helper.
-- [ ] Define `Limits` with conservative defaults for metadata bytes,
+- [x] Define `Limits` with conservative defaults for metadata bytes,
       allocations, entries, recursion depth, backing-chain depth, and
       decompression.
 - [ ] Define common `Image`, `ImageMetadata`, and `ImageFormat` vocabulary.

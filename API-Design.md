@@ -90,6 +90,30 @@ pub fn open(source: impl ReadAt + 'static, options: OpenOptions)
     -> Result<Image, Error>;
 ```
 
+### `Limits`
+
+`Limits` is a non-exhaustive, `Copy` configuration type with conservative
+defaults. Start from `Limits::default()` and override fields. Struct literals
+are blocked outside the crate by `#[non_exhaustive]`, but fields can be
+mutated after construction.
+
+| Field | Default | Bounds |
+| --- | --- | --- |
+| `max_metadata_bytes` | 64 MiB | one metadata structure or region |
+| `max_allocation_bytes` | 64 MiB | one allocation |
+| `max_total_allocation_bytes` | 256 MiB | one parse operation |
+| `max_partition_entries` | 4096 | MBR primaries plus the EBR chain |
+| `max_volumes` | 1024 | volumes per image |
+| `max_directory_entries` | 100,000 | entries per directory |
+| `max_directory_depth` | 64 | directory nesting depth |
+| `max_image_indexes` | 1024 | archive indexes |
+| `max_backing_chain_depth` | 8 | parent links |
+| `max_decompression_ratio` | 128 | output/input per stream |
+| `max_decompressed_bytes` | 4 GiB | output per stream |
+
+A value of zero generally means "nothing allowed". Limits are a
+denial-of-service control, not a correctness guarantee.
+
 Capabilities:
 
 ```rust

@@ -40,7 +40,7 @@ All parsers receive `Limits` and enforce:
 - maximum partition entries, volumes, directory entries, and image indexes;
 - maximum directory depth and backing-chain depth;
 - maximum decompression ratio and decompressed bytes;
-- maximum open backing images.
+- maximum open backing images (bounded by the chain-depth limit).
 
 No allocation is sized directly from an untrusted field. Grow incrementally or check against a limit first.
 

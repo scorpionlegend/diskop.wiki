@@ -20,6 +20,9 @@ Notable changes to Diskop. The format follows
   and `Arc<Vec<u8>>`.
 - Sub-range/limited `ReadAt` adapter (`SubRange`) with validated ranges,
   clamped reads, nested composition, and object-safe use.
+- Configurable `Limits` with conservative defaults for metadata bytes,
+  allocations, entries, recursion depth, backing-chain depth, and
+  decompression.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.
