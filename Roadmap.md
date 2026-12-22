@@ -79,7 +79,7 @@ abstractions and RAW support pending)
 - [x] Define `Limits` with conservative defaults for metadata bytes,
       allocations, entries, recursion depth, backing-chain depth, and
       decompression.
-- [ ] Define common `Image`, `ImageMetadata`, and `ImageFormat` vocabulary.
+- [x] Define common `Image`, `ImageMetadata`, and `ImageFormat` vocabulary.
 - [ ] Implement the RAW container: open, inspect, and block access.
 - [ ] Implement detection foundations: signature registry, conservative
       probing, and explicit ambiguity results.

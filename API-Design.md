@@ -117,12 +117,16 @@ denial-of-service control, not a correctness guarantee.
 Capabilities:
 
 ```rust
-pub trait Image {
-    fn format(&self) -> ImageFormat;
+pub trait Image: Send + Sync {
     fn metadata(&self) -> &ImageMetadata;
 
-    fn block_device(&self) -> Result<&dyn BlockDevice, Unsupported>;
-    fn file_tree(&self) -> Result<&dyn FileTree, Unsupported>;
+    fn format(&self) -> ImageFormat {
+        self.metadata().format()
+    }
+
+    // Later phases, as defaulted capability accessors:
+    // fn block_device(&self) -> Result<&dyn BlockDevice, Unsupported>;
+    // fn file_tree(&self) -> Result<&dyn FileTree, Unsupported>;
 }
 
 pub trait BlockDevice {
@@ -136,6 +140,21 @@ pub trait FileTree {
     fn open(&self, path: &ImagePath) -> Result<ImageFile, Error>;
 }
 ```
+
+### Image vocabulary
+
+- `ImageFormat` is a non-exhaustive enum: `Raw`, `Iso9660`, `Udf`, `Wim`,
+  `Esd`, `Vhd`, `Vhdx`, `Qcow2`. `Raw` covers both RAW and IMG; `name()` and
+  `Display` provide human-readable names.
+- `ImageMetadata` owns format-independent data: format, optional virtual
+  size, optional sector size, and optional image count. `None` means "not
+  applicable or not yet known". Fields are private with builders and getters,
+  so metadata can grow without breaking callers.
+- `Image` is object safe and `Send + Sync`. It exposes metadata and a
+  `format()` convenience default.
+- `Image` does not extend `ReadAt`: not every container is a flat byte
+  address space (WIM is an archive), and block access is a capability, not a
+  universal property.
 
 Backing images are resolved by the caller:
 

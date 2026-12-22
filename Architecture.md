@@ -72,10 +72,14 @@ validated, clamped sub-range views; buffered adapters are planned.
 
 An image describes what a container is and provides access to its contents:
 
-- format identity and metadata;
+- format identity and metadata through `ImageMetadata`;
 - logical size and sector geometry where applicable;
-- the underlying `ReadAt` source;
-- optional capabilities (block device, file tree, image indexes).
+- optional capabilities (block device, file tree, image indexes) added as
+  separate traits.
+
+The `Image` trait itself is small: `metadata()` plus a default `format()`. It
+does not extend `ReadAt`, because not every container is a flat byte address
+space.
 
 ### `BlockDevice` - virtual block access
 

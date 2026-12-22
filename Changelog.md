@@ -23,6 +23,8 @@ Notable changes to Diskop. The format follows
 - Configurable `Limits` with conservative defaults for metadata bytes,
   allocations, entries, recursion depth, backing-chain depth, and
   decompression.
+- Common image vocabulary: `ImageFormat`, `ImageMetadata`, and the
+  object-safe `Image` trait.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.
