@@ -75,7 +75,7 @@ abstractions and RAW support pending)
       Unix.
 - [x] Implement memory-backed `ReadAt` for `&[u8]`, `Vec<u8>`, and shared
       buffers.
-- [ ] Implement a sub-range/limited adapter and a `read_exact_at` helper.
+- [x] Implement a sub-range/limited adapter and a `read_exact_at` helper.
 - [ ] Define `Limits` with conservative defaults for metadata bytes,
       allocations, entries, recursion depth, backing-chain depth, and
       decompression.

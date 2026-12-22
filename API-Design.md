@@ -72,6 +72,9 @@ pub trait ReadAt: Send + Sync {
   `Arc<[u8]>`, and `Arc<Vec<u8>>`; reads are bounds-checked copies. Because
   slices and vectors have inherent `len`/`is_empty` methods, use
   `ReadAt::len(&value)` when the trait result matters.
+- **Adapters:** `SubRange` restricts a source to a validated byte range and
+  clamps every read to it; a limited view is a sub-range starting at zero.
+  The `read_exact_at` helper is inherited by every adapter.
 
 Open options and limits:
 

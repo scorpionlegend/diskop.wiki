@@ -18,6 +18,8 @@ Notable changes to Diskop. The format follows
   and Unix, with a length captured at open and cross-platform tests.
 - Memory-backed `ReadAt` implementations for `&[u8]`, `Vec<u8>`, `Arc<[u8]>`,
   and `Arc<Vec<u8>>`.
+- Sub-range/limited `ReadAt` adapter (`SubRange`) with validated ranges,
+  clamped reads, nested composition, and object-safe use.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

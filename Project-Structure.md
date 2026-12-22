@@ -27,6 +27,7 @@ diskop/
 │   ├── image.rs
 │   ├── io/
 │   │   ├── mod.rs
+│   │   ├── adapters.rs
 │   │   ├── file.rs
 │   │   ├── memory.rs
 │   │   └── read_at.rs
