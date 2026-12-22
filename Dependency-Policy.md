@@ -9,7 +9,9 @@ platform requirements, and maintenance status are understood.
 - The default build has **zero runtime dependencies** until one is justified.
 - A dependency must be necessary, well-maintained, widely used, and Pure Rust.
 - Dev-dependencies are audited too, but tooling that is never linked into the
-  library (fuzzing harnesses, benchmark tools) is treated separately.
+  library (fuzzing harnesses, benchmark tools) is treated separately. For
+  example, the fuzz harness may use libFuzzer, which is C++; it is never part
+  of the Diskop library.
 - Every new dependency is proposed in its own pull request with the audit
   below filled in.
 

@@ -18,6 +18,13 @@ diskop/
 │   ├── pull_request_template.md
 │   └── workflows/
 │       └── ci.yml
+├── fuzz/
+│   ├── .gitignore
+│   ├── Cargo.lock
+│   ├── Cargo.toml
+│   ├── README.md
+│   └── fuzz_targets/
+│       └── detect_raw.rs
 ├── src/
 │   ├── block.rs
 │   ├── containers/

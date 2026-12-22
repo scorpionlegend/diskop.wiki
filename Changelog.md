@@ -33,6 +33,8 @@ Notable changes to Diskop. The format follows
 - Shared synthetic fixture builders for integration tests, plus
   `testdata/README.md` documenting fixture provenance, licensing, size, and
   the no-silent-skip policy.
+- First fuzz target (`detect_raw`) covering signature detection and RAW byte
+  and block reads, in a separate, pinned fuzz harness.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

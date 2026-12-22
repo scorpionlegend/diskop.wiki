@@ -85,7 +85,7 @@ abstractions and RAW support pending)
       probing, and explicit ambiguity results.
 - [x] Add synthetic fixture builders and `testdata/README.md` with the
       fixture policy.
-- [ ] Add the first fuzz target covering detection and RAW reads.
+- [x] Add the first fuzz target covering detection and RAW reads.
 
 ### Technical considerations
 

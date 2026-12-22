@@ -49,7 +49,9 @@ Every parser entry point gets a `cargo-fuzz` target:
 - each container header and directory parser;
 - decompression wrappers.
 
-Crashes and hangs become regression fixtures. Fuzzing runs on nightly in a separate, non-blocking CI job and periodically in longer local runs.
+Crashes and hangs become regression fixtures. The first target,
+`detect_raw`, covers detection and RAW byte/block reads; see `fuzz/README.md`.
+Fuzzing runs on nightly locally and is not yet required in CI.
 
 ## Fixtures
 
