@@ -1,0 +1,34 @@
+# Changelog
+
+Notable changes to Diskop. The format follows
+[Keep a Changelog](https://keepachangelog.com/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- Initial Rust library crate `diskop` with the modular skeleton: `io`,
+  `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
+  `limits`.
+- Public GitHub repository at <https://github.com/scorpionlegend/diskop>.
+- MIT license.
+- README, `.gitignore`, and Cargo metadata.
+- CI workflow: formatting, Clippy, tests on Windows/Linux/macOS, MSRV build,
+  and documentation.
+- Contributor documentation: `CONTRIBUTING.md`, issue templates, pull request
+  template, and `SECURITY.md`.
+- Project Wiki with the documentation structure, format matrix, API design,
+  dependency policy, safety model, testing strategy, risk register, and
+  phased roadmap.
+- Roadmap with tracked checkboxes for Phases 1-8.
+
+### Notes
+
+- No image-format parsers are implemented yet. The crate is a documented
+  skeleton.
+- Version 0.1.0 has not been released or published.
+
+## [0.1.0] - unreleased
+
+Initial development version. See the Unreleased section.
