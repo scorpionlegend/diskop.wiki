@@ -66,7 +66,7 @@ abstractions and RAW support pending)
       and documentation.
 - [x] Write `CONTRIBUTING.md`, issue templates, and PR template.
 - [x] Publish the Wiki documentation structure and this roadmap.
-- [ ] Define the shared `Error` type and `Result` alias with context
+- [x] Define the shared `Error` type and `Result` alias with context
       categories (I/O, malformed image, unsupported, limit exceeded, invalid
       argument).
 - [ ] Design and document the `ReadAt` trait: object safety, short-read

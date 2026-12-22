@@ -61,7 +61,6 @@ and missing parents still need bounds and tests.
 
 ## Open decisions
 
-- Error handling dependency (`thiserror` versus hand-written).
 - Type-erased versus generic `ReadAt` sources.
 - `Send + Sync` requirements on sources.
 - Hybrid ISO/UDF detection result shape.

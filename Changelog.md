@@ -8,6 +8,9 @@ Notable changes to Diskop. The format follows
 
 ### Added
 
+- Shared `Error` type and `Result` alias with contextual categories (I/O,
+  malformed image, unsupported, limit exceeded, invalid argument), optional
+  offsets, and no external dependencies.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

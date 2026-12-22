@@ -2,7 +2,8 @@
 
 This page records the API principles and the current interface sketch. It is
 a proposal: Phase 1 of the [Roadmap](Roadmap) freezes the first public API.
-Nothing here is implemented yet.
+The error model is implemented (`src/error.rs`); the remaining interfaces are
+not.
 
 ## Principles
 
@@ -102,9 +103,13 @@ Errors are categorized so callers can branch without string matching:
 - **Invalid argument** - caller error, such as an impossible sector size.
 
 All errors implement `std::error::Error`, and display messages include the
-operation and offset where relevant. Whether to use a dependency such as
-`thiserror` is decided under the [Dependency Policy](Dependency-Policy); a
-hand-written implementation is the zero-dependency default.
+operation and offset where relevant.
+
+**Decision (Phase 1):** errors are hand-written with no error-derive
+dependency. `Error` is a non-exhaustive enum with the variants `Io`,
+`MalformedImage`, `Unsupported`, `LimitExceeded`, and `InvalidArgument`, and
+`Result<T, E = Error>` defaults to the shared error. Constructors attach
+context and optional offsets; the crate re-exports both types at its root.
 
 ## Paths
 
@@ -139,8 +144,8 @@ These require a written decision in Phase 1:
 - **Short-read semantics.** Whether `read_at` must fill the buffer unless EOF
   or may return short reads at any time. The safer contract is "may return
   short reads"; helpers provide exact reads.
-- **Error dependency.** Zero-dependency hand-written errors versus
-  `thiserror`.
+- **Resolved:** error handling is hand-written with no dependency (see the
+  error model above).
 
 ## Stability
 
