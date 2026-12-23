@@ -49,7 +49,8 @@ diskop/
 ├── tests/
 │   ├── common/
 │   │   └── mod.rs
-│   └── fixtures.rs
+│   ├── fixtures.rs
+│   └── malformed.rs
 ├── .gitignore
 ├── Cargo.toml
 ├── CONTRIBUTING.md

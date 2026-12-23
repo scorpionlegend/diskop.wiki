@@ -18,7 +18,7 @@ lands.
 
 | Phase | Theme | Indicative effort | Status |
 | --- | --- | --- | --- |
-| 1 | Project Foundation | M | In progress |
+| 1 | Project Foundation | M | Complete |
 | 2 | Partition and Volume Discovery | M | Not started |
 | 3 | Virtual Disk Formats (VHD/VHDX) | L | Not started |
 | 4 | QCOW2 Support | L | Not started |
@@ -45,8 +45,7 @@ read-path work it hardens.
 
 ## Phase 1 - Project Foundation
 
-**Status:** In progress (repository and crate foundation complete; core
-abstractions and RAW support pending)
+**Status:** Complete
 
 ### Objectives
 
@@ -123,13 +122,13 @@ abstractions and RAW support pending)
 - [x] `cargo test` passes on Windows, Linux, and macOS.
 - [x] A RAW image can be opened, inspected, and read through a block device.
 - [x] Detection returns an explicit ambiguity result rather than guessing.
-- [ ] No panic occurs on the malformed corpus.
+- [x] No panic occurs on the malformed corpus.
 - [x] All public items are documented and rustdoc passes with warnings denied.
 - [x] File sources are provably unmodified after reading.
 
 ### Completion status
 
-- [ ] Phase 1 complete
+- [x] Phase 1 complete
 
 ---
 

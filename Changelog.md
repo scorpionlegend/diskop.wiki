@@ -35,6 +35,8 @@ Notable changes to Diskop. The format follows
   the no-silent-skip policy.
 - First fuzz target (`detect_raw`) covering signature detection and RAW byte
   and block reads, in a separate, pinned fuzz harness.
+- Deterministic malformed-input corpus covering detection, RAW reads, block
+  access, and sub-range views.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

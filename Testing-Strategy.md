@@ -84,6 +84,10 @@ Derived from valid fixtures by:
 - compression bombs;
 - invalid UTF-16/UTF-8 names and path traversal strings.
 
+`tests/malformed.rs` builds a deterministic corpus from truncations, bit
+flips, extreme offsets, and pseudo-random inputs, then drives detection, RAW
+reads, block access, and sub-range views over it. Any panic fails the test.
+
 ## Boundary and overflow tests
 
 Every field that becomes an index, offset, length, or allocation is tested with:
