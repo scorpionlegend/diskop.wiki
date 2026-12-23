@@ -44,6 +44,7 @@ diskop/
 │   ├── partition/
 │   │   ├── mod.rs
 │   │   ├── ebr.rs
+│   │   ├── gpt.rs
 │   │   └── mbr.rs
 │   └── volume.rs
 ├── testdata/

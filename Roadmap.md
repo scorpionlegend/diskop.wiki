@@ -150,7 +150,7 @@ read-path work it hardens.
       count, type identifier, name, attributes, and flags.
 - [x] Parse MBR primary entries, boot signature, and protective MBR.
 - [x] Parse EBR chains with loop detection and a hard entry limit.
-- [ ] Parse GPT headers: signature, revision, header size, CRC32, current and
+- [x] Parse GPT headers: signature, revision, header size, CRC32, current and
       alternate LBA, usable range, entry count and size.
 - [ ] Parse GPT entries: type GUID, unique GUID, first/last LBA, attributes,
       and UTF-16 name.

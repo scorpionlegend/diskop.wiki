@@ -43,6 +43,8 @@ Notable changes to Diskop. The format follows
   protective-MBR detection.
 - EBR chain parser for extended partitions with absolute logical LBAs, loop
   detection, extended-range bounds, and `Limits` enforcement.
+- GPT header parser (`GptHeader`) for signature, revision, size, CRCs, LBAs,
+  usable range, disk GUID, and entry-array geometry with `Limits` checks.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

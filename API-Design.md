@@ -201,6 +201,10 @@ pub struct Partition {
   device. Logical entries are made absolute, numbered from 5, bounded by the
   extended partition and the device, capped by
   `Limits::max_partition_entries`, and protected against loops.
+- `GptHeader::parse` reads a header at an LBA, validates the `EFI PART`
+  signature and header-size bounds, and exposes revision, CRCs, current and
+  alternate LBAs, usable range, disk GUID, and entry-array geometry. Entry
+  count and size are bounded by `Limits`.
 
 ### Detection
 
