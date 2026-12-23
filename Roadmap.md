@@ -152,7 +152,7 @@ read-path work it hardens.
 - [x] Parse EBR chains with loop detection and a hard entry limit.
 - [x] Parse GPT headers: signature, revision, header size, CRC32, current and
       alternate LBA, usable range, entry count and size.
-- [ ] Parse GPT entries: type GUID, unique GUID, first/last LBA, attributes,
+- [x] Parse GPT entries: type GUID, unique GUID, first/last LBA, attributes,
       and UTF-16 name.
 - [ ] Validate GPT entry-array CRC and header CRC.
 - [ ] Use the backup GPT header when the primary is damaged, with explicit

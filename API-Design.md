@@ -205,6 +205,10 @@ pub struct Partition {
   signature and header-size bounds, and exposes revision, CRCs, current and
   alternate LBAs, usable range, disk GUID, and entry-array geometry. Entry
   count and size are bounded by `Limits`.
+- `GptHeader::parse_entries` reads the entry array entry by entry, skips
+  empty entries, and maps each into `Partition` with the GPT type and unique
+  GUIDs, absolute LBA range, attributes, and a UTF-16 name (invalid surrogates
+  are replaced).
 
 ### Detection
 

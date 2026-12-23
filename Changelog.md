@@ -45,6 +45,9 @@ Notable changes to Diskop. The format follows
   detection, extended-range bounds, and `Limits` enforcement.
 - GPT header parser (`GptHeader`) for signature, revision, size, CRCs, LBAs,
   usable range, disk GUID, and entry-array geometry with `Limits` checks.
+- GPT partition entry parsing with type and unique GUIDs, absolute LBA
+  ranges, attributes, and UTF-16 names; the shared partition model now carries
+  an optional unique identifier.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.
