@@ -91,11 +91,12 @@ it; partition-backed devices are planned.
 
 ### `PartitionTable` and `Volume`
 
-Partition parsing produces a shared model for MBR (including extended
-partitions) and GPT. A volume is the usable region described by a partition or
-by container metadata; it carries a byte range, sector size, and optional
-filesystem hint. Volume enumeration is how callers discover what can be
-mounted or passed to a filesystem library.
+Partition parsing produces the shared `Partition` model (scheme, one-based
+index, LBA range, type identifier, name, GPT attributes, and MBR flags) for
+MBR (including extended partitions) and GPT. A volume is the usable region
+described by a partition or by container metadata; it carries a byte range,
+sector size, and optional filesystem hint. Volume enumeration is how callers
+discover what can be mounted or passed to a filesystem library.
 
 ### Capability traits
 

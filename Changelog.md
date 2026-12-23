@@ -37,6 +37,8 @@ Notable changes to Diskop. The format follows
   and block reads, in a separate, pinned fuzz harness.
 - Deterministic malformed-input corpus covering detection, RAW reads, block
   access, and sub-range views.
+- Shared partition model (`Partition`, `PartitionScheme`, `PartitionType`)
+  with a canonical GPT `Guid` and checked byte-range conversion.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

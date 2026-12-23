@@ -164,6 +164,37 @@ pub trait FileTree {
   (512 bytes by default), and trailing bytes shorter than a block remain
   readable as bytes.
 
+### Partition model
+
+```rust
+pub enum PartitionScheme { Mbr, Gpt }
+
+pub enum PartitionType {
+    Mbr(u8),
+    Gpt(Guid),
+}
+
+pub struct Partition {
+    pub scheme: PartitionScheme,
+    pub index: u32,            // one-based
+    pub start_lba: u64,
+    pub sector_count: u64,
+    pub type_id: PartitionType,
+    pub name: Option<String>,
+    pub attributes: u64,       // GPT attributes; 0 for MBR
+    pub flags: u8,             // MBR status byte; 0 for GPT
+}
+```
+
+- LBAs are logical sectors of the device the table came from;
+  `Partition::byte_range(sector_size)` converts with checked arithmetic.
+- `Guid` is a canonical RFC 4122 value; `from_efi_bytes`/`to_efi_bytes`
+  handle GPT's mixed-endian on-disk order.
+- `Partition` is non-exhaustive: fields are read directly, construction is
+  reserved for the library.
+- `attributes` and `flags` are raw scheme-specific fields, so nothing from
+  the on-disk entry is lost or silently reinterpreted.
+
 ### Detection
 
 ```rust

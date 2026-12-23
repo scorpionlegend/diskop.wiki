@@ -19,7 +19,7 @@ lands.
 | Phase | Theme | Indicative effort | Status |
 | --- | --- | --- | --- |
 | 1 | Project Foundation | M | Complete |
-| 2 | Partition and Volume Discovery | M | Not started |
+| 2 | Partition and Volume Discovery | M | In progress |
 | 3 | Virtual Disk Formats (VHD/VHDX) | L | Not started |
 | 4 | QCOW2 Support | L | Not started |
 | 5 | ISO and UDF Support | XL | Not started |
@@ -134,7 +134,7 @@ read-path work it hardens.
 
 ## Phase 2 - Partition and Volume Discovery
 
-**Status:** Not started
+**Status:** In progress (shared partition model defined)
 
 ### Objectives
 
@@ -146,7 +146,7 @@ read-path work it hardens.
 
 ### Planned features
 
-- [ ] Define the shared partition model: scheme, index, start LBA, sector
+- [x] Define the shared partition model: scheme, index, start LBA, sector
       count, type identifier, name, attributes, and flags.
 - [ ] Parse MBR primary entries, boot signature, and protective MBR.
 - [ ] Parse EBR chains with loop detection and a hard entry limit.
