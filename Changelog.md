@@ -41,6 +41,8 @@ Notable changes to Diskop. The format follows
   with a canonical GPT `Guid` and checked byte-range conversion.
 - MBR parser (`Mbr`) for primary entries, boot-signature validation, and
   protective-MBR detection.
+- EBR chain parser for extended partitions with absolute logical LBAs, loop
+  detection, extended-range bounds, and `Limits` enforcement.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

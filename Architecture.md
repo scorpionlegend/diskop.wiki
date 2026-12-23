@@ -97,8 +97,8 @@ MBR (including extended partitions) and GPT. A volume is the usable region
 described by a partition or by container metadata; it carries a byte range,
 sector size, and optional filesystem hint. Volume enumeration is how callers
 discover what can be mounted or passed to a filesystem library. The MBR
-primary-entry reader is implemented; EBR, GPT, and volume enumeration are
-planned.
+primary-entry and EBR chain readers are implemented; GPT and volume
+enumeration are planned.
 
 ### Capability traits
 

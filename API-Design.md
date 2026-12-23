@@ -197,6 +197,10 @@ pub struct Partition {
 - `Mbr::parse` reads the first 512-byte sector, validates the `0x55AA` boot
   signature, maps non-empty primary entries into `Partition`, and exposes a
   protective entry (`0xEE`) through `protective()`.
+- `ebr::parse_chain` follows an extended partition's EBR list on a block
+  device. Logical entries are made absolute, numbered from 5, bounded by the
+  extended partition and the device, capped by
+  `Limits::max_partition_entries`, and protected against loops.
 
 ### Detection
 
