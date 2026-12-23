@@ -121,11 +121,11 @@ abstractions and RAW support pending)
 ### Acceptance criteria
 
 - [x] `cargo test` passes on Windows, Linux, and macOS.
-- [ ] A RAW image can be opened, inspected, and read through a block device.
-- [ ] Detection returns an explicit ambiguity result rather than guessing.
+- [x] A RAW image can be opened, inspected, and read through a block device.
+- [x] Detection returns an explicit ambiguity result rather than guessing.
 - [ ] No panic occurs on the malformed corpus.
-- [ ] All public items are documented and rustdoc passes with warnings denied.
-- [ ] File sources are provably unmodified after reading.
+- [x] All public items are documented and rustdoc passes with warnings denied.
+- [x] File sources are provably unmodified after reading.
 
 ### Completion status
 
