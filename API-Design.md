@@ -194,6 +194,9 @@ pub struct Partition {
   reserved for the library.
 - `attributes` and `flags` are raw scheme-specific fields, so nothing from
   the on-disk entry is lost or silently reinterpreted.
+- `Mbr::parse` reads the first 512-byte sector, validates the `0x55AA` boot
+  signature, maps non-empty primary entries into `Partition`, and exposes a
+  protective entry (`0xEE`) through `protective()`.
 
 ### Detection
 

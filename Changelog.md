@@ -39,6 +39,8 @@ Notable changes to Diskop. The format follows
   access, and sub-range views.
 - Shared partition model (`Partition`, `PartitionScheme`, `PartitionType`)
   with a canonical GPT `Guid` and checked byte-range conversion.
+- MBR parser (`Mbr`) for primary entries, boot-signature validation, and
+  protective-MBR detection.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

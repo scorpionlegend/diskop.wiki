@@ -42,7 +42,8 @@ diskop/
 │   ├── lib.rs
 │   ├── limits.rs
 │   ├── partition/
-│   │   └── mod.rs
+│   │   ├── mod.rs
+│   │   └── mbr.rs
 │   └── volume.rs
 ├── testdata/
 │   └── README.md

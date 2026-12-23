@@ -148,7 +148,7 @@ read-path work it hardens.
 
 - [x] Define the shared partition model: scheme, index, start LBA, sector
       count, type identifier, name, attributes, and flags.
-- [ ] Parse MBR primary entries, boot signature, and protective MBR.
+- [x] Parse MBR primary entries, boot signature, and protective MBR.
 - [ ] Parse EBR chains with loop detection and a hard entry limit.
 - [ ] Parse GPT headers: signature, revision, header size, CRC32, current and
       alternate LBA, usable range, entry count and size.
