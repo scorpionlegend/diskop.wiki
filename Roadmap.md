@@ -120,7 +120,7 @@ abstractions and RAW support pending)
 
 ### Acceptance criteria
 
-- [ ] `cargo test` passes on Windows, Linux, and macOS.
+- [x] `cargo test` passes on Windows, Linux, and macOS.
 - [ ] A RAW image can be opened, inspected, and read through a block device.
 - [ ] Detection returns an explicit ambiguity result rather than guessing.
 - [ ] No panic occurs on the malformed corpus.
