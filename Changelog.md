@@ -53,6 +53,8 @@ Notable changes to Diskop. The format follows
   damaged-header reporting.
 - Shared partition and volume models; volume enumeration converts partitions
   to absolute byte ranges and supports a whole-disk fallback.
+- Partition-backed block device (`PartitionBlockDevice`) with sector-size
+  translation, range clamping, source-bound validation, and block-LBA checks.
 - Partition parsing compatibility tests for 512-byte and 4096-byte logical
   sectors, including GPT header LBAs and usable-byte ranges.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,

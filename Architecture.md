@@ -85,6 +85,10 @@ space.
 
 A flat sequence of fixed-size blocks over an image or partition.
 `BlockDevice` extends `ReadAt` with a non-zero block size and a block count;
+`read_block` validates the LBA and buffer length. `RawImage` implements it;
+`PartitionBlockDevice` wraps one partition's absolute byte range and translates
+logical block addresses with its explicit sector size.
+`BlockDevice` extends `ReadAt` with a non-zero block size and a block count;
 `read_block` translates a logical block address into a byte range and
 validates the buffer length and address before reading. `RawImage` implements
 it; partition-backed devices are planned.

@@ -160,7 +160,7 @@ read-path work it hardens.
 - [x] Handle 512-byte and 4096-byte logical sectors.
 - [x] Introduce the shared volume model and volume enumeration.
 - [x] Provide a whole-disk volume when no partition table exists.
-- [ ] Implement a partition-backed block device.
+- [x] Implement a partition-backed block device.
 - [ ] Add synthetic MBR/EBR/GPT fixtures and malformed-input tests.
 
 ### Technical considerations
