@@ -157,7 +157,7 @@ read-path work it hardens.
 - [x] Validate GPT entry-array CRC and header CRC.
 - [x] Use the backup GPT header when the primary is damaged, with explicit
       consistency reporting.
-- [ ] Handle 512-byte and 4096-byte logical sectors.
+- [x] Handle 512-byte and 4096-byte logical sectors.
 - [ ] Introduce the shared volume model and volume enumeration.
 - [ ] Provide a whole-disk volume when no partition table exists.
 - [ ] Implement a partition-backed block device.

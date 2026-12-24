@@ -214,6 +214,10 @@ pub struct Partition {
   primary, falls back to the backup only when primary parsing fails, reports
   `Consistent`, `PrimaryDamaged`, `BackupDamaged`, `BothDamaged`, or
   `Conflicting`, and includes each header's status.
+- Logical sector size comes from `BlockDevice::block_size`. GPT header, entry
+  array, and backup LBAs use that size; `Partition::byte_range` and
+  `GptHeader::usable_byte_range` convert LBAs with checked arithmetic.
+  MBR/EBR remain fixed to 512-byte legacy sectors.
 
 ### Detection
 
