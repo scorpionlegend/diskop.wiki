@@ -49,6 +49,8 @@ Notable changes to Diskop. The format follows
   ranges, attributes, and UTF-16 names; the shared partition model now carries
   an optional unique identifier.
 - Pure Rust GPT CRC32-IEEE validation for both headers and entry arrays.
+- GPT primary/backup reconciliation with explicit source, consistency, and
+  damaged-header reporting.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,
   `detect`, `image`, `block`, `partition`, `volume`, `containers`, `error`,
   `limits`.

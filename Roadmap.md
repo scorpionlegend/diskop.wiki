@@ -155,7 +155,7 @@ read-path work it hardens.
 - [x] Parse GPT entries: type GUID, unique GUID, first/last LBA, attributes,
       and UTF-16 name.
 - [x] Validate GPT entry-array CRC and header CRC.
-- [ ] Use the backup GPT header when the primary is damaged, with explicit
+- [x] Use the backup GPT header when the primary is damaged, with explicit
       consistency reporting.
 - [ ] Handle 512-byte and 4096-byte logical sectors.
 - [ ] Introduce the shared volume model and volume enumeration.

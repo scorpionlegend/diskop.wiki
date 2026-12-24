@@ -210,6 +210,10 @@ pub struct Partition {
   GUIDs, absolute LBA range, attributes, and a UTF-16 name (invalid surrogates
   are replaced). It verifies the entry-array CRC32 before exposing entries;
   `GptHeader::parse` verifies the header CRC32 with the stored CRC field zeroed.
+- `GptHeader::recover` inspects both LBA 1 and the last LBA. It prefers the
+  primary, falls back to the backup only when primary parsing fails, reports
+  `Consistent`, `PrimaryDamaged`, `BackupDamaged`, `BothDamaged`, or
+  `Conflicting`, and includes each header's status.
 
 ### Detection
 
