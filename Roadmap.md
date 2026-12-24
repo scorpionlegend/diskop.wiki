@@ -154,7 +154,7 @@ read-path work it hardens.
       alternate LBA, usable range, entry count and size.
 - [x] Parse GPT entries: type GUID, unique GUID, first/last LBA, attributes,
       and UTF-16 name.
-- [ ] Validate GPT entry-array CRC and header CRC.
+- [x] Validate GPT entry-array CRC and header CRC.
 - [ ] Use the backup GPT header when the primary is damaged, with explicit
       consistency reporting.
 - [ ] Handle 512-byte and 4096-byte logical sectors.

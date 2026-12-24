@@ -208,7 +208,8 @@ pub struct Partition {
 - `GptHeader::parse_entries` reads the entry array entry by entry, skips
   empty entries, and maps each into `Partition` with the GPT type and unique
   GUIDs, absolute LBA range, attributes, and a UTF-16 name (invalid surrogates
-  are replaced).
+  are replaced). It verifies the entry-array CRC32 before exposing entries;
+  `GptHeader::parse` verifies the header CRC32 with the stored CRC field zeroed.
 
 ### Detection
 
