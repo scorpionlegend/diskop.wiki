@@ -260,6 +260,16 @@ pub trait BackingStore {
 }
 ```
 
+Volume discovery and enumeration uses a separate shared model: `VolumeSource`
+identifies partition versus whole-disk origin, and `Volume` carries a scheme,
+partition index, sector size, absolute byte range, and optional name.
+`from_partitions` converts partition LBAs to bytes; `Volume::whole_disk`
+provides the no-partition-table fallback. Filesystem parsing and mounting
+remain outside Diskop.
+    fn open(&self, locator: &BackingLocator) -> Result<Box<dyn ReadAt>, Error>;
+}
+```
+
 This prevents a malicious image from causing Diskop to open arbitrary paths.
 The application decides which backing files are acceptable and enforces its
 own policy.

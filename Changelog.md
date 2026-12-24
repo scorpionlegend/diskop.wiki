@@ -51,6 +51,8 @@ Notable changes to Diskop. The format follows
 - Pure Rust GPT CRC32-IEEE validation for both headers and entry arrays.
 - GPT primary/backup reconciliation with explicit source, consistency, and
   damaged-header reporting.
+- Shared partition and volume models; volume enumeration converts partitions
+  to absolute byte ranges and supports a whole-disk fallback.
 - Partition parsing compatibility tests for 512-byte and 4096-byte logical
   sectors, including GPT header LBAs and usable-byte ranges.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,

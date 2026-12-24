@@ -158,8 +158,8 @@ read-path work it hardens.
 - [x] Use the backup GPT header when the primary is damaged, with explicit
       consistency reporting.
 - [x] Handle 512-byte and 4096-byte logical sectors.
-- [ ] Introduce the shared volume model and volume enumeration.
-- [ ] Provide a whole-disk volume when no partition table exists.
+- [x] Introduce the shared volume model and volume enumeration.
+- [x] Provide a whole-disk volume when no partition table exists.
 - [ ] Implement a partition-backed block device.
 - [ ] Add synthetic MBR/EBR/GPT fixtures and malformed-input tests.
 
