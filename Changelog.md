@@ -56,6 +56,8 @@ Notable changes to Diskop. The format follows
   translation, range clamping, source-bound validation, and block-LBA checks.
 - Fixed VHD container (`VhdImage`) with footer parsing, checksum validation,
   virtual-size metadata, 512-byte block access, and explicit dynamic rejection.
+- Dynamic VHD reading with footer/header validation, BAT mapping, sector
+  bitmap allocation, and read-only block access.
 - Partition parsing compatibility tests for 512-byte and 4096-byte logical
   sectors, including GPT header LBAs and usable-byte ranges.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,

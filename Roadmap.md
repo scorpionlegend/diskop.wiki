@@ -221,7 +221,7 @@ read-path work it hardens.
 ### Planned features
 
 - [x] Open fixed VHD images.
-- [ ] Open dynamic VHD images (footer, dynamic header, BAT, sector bitmaps).
+- [x] Open dynamic VHD images (footer, dynamic header, BAT, sector bitmaps).
 - [ ] Open differencing VHD images through a caller-provided backing
       resolver.
 - [ ] Validate VHD footer checksum, disk type, geometry, and virtual size.
