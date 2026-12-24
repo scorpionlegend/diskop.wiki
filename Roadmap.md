@@ -196,7 +196,6 @@ read-path work it hardens.
 
 ### Acceptance criteria
 
-- [ ] Partitions are correctly enumerated for synthetic and real images.
 - [ ] Malformed tables produce contextual errors, never panics.
 - [ ] Entry counts and chain lengths are bounded by `Limits`.
 - [ ] Volumes can be read through a partition-backed block device.
