@@ -198,7 +198,7 @@ read-path work it hardens.
 
 - [x] Malformed tables produce contextual errors, never panics.
 - [x] Entry counts and chain lengths are bounded by `Limits`.
-- [ ] Volumes can be read through a partition-backed block device.
+- [x] Volumes can be read through a partition-backed block device.
 - [ ] MBR, EBR, and GPT code have malformed-input tests.
 
 ### Completion status
