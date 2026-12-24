@@ -30,9 +30,8 @@ Notable changes to Diskop. The format follows
 - Format detection foundations: fixed-offset signature registry, built-in
   WIM/VHD/VHDX/QCOW2/ISO 9660/UDF probes, conservative probing, and explicit
   `Detection::{Unique, Ambiguous, Unknown}` results.
-- Shared synthetic fixture builders for integration tests, plus
-  `testdata/README.md` documenting fixture provenance, licensing, size, and
-  the no-silent-skip policy.
+- Shared synthetic partition-table fixtures and malformed-input tests for MBR,
+  EBR chains, GPT headers, GPT entries, and CRC corruption.
 - First fuzz target (`detect_raw`) covering signature detection and RAW byte
   and block reads, in a separate, pinned fuzz harness.
 - Deterministic malformed-input corpus covering detection, RAW reads, block

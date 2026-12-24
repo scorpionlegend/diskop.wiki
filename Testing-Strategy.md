@@ -82,7 +82,9 @@ Derived from valid fixtures by:
 - setting counts, offsets, and lengths to zero, one, and `u64::MAX`;
 - overlapping or cyclic extents;
 - compression bombs;
-- invalid UTF-16/UTF-8 names and path traversal strings.
+`tests/partition_tables.rs` exercises synthetic MBR, EBR, and GPT layouts,
+including boot-signature corruption, missing EBR signatures, GPT entry-array
+truncation, and entry-CRC corruption.
 
 `tests/malformed.rs` builds a deterministic corpus from truncations, bit
 flips, extreme offsets, and pseudo-random inputs, then drives detection, RAW

@@ -53,7 +53,8 @@ diskop/
 │   ├── common/
 │   │   └── mod.rs
 │   ├── fixtures.rs
-│   └── malformed.rs
+│   ├── malformed.rs
+│   └── partition_tables.rs
 ├── .gitignore
 ├── Cargo.toml
 ├── CONTRIBUTING.md
