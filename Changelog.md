@@ -54,6 +54,8 @@ Notable changes to Diskop. The format follows
   to absolute byte ranges and supports a whole-disk fallback.
 - Partition-backed block device (`PartitionBlockDevice`) with sector-size
   translation, range clamping, source-bound validation, and block-LBA checks.
+- Fixed VHD container (`VhdImage`) with footer parsing, checksum validation,
+  virtual-size metadata, 512-byte block access, and explicit dynamic rejection.
 - Partition parsing compatibility tests for 512-byte and 4096-byte logical
   sectors, including GPT header LBAs and usable-byte ranges.
 - Initial Rust library crate `diskop` with the modular skeleton: `io`,

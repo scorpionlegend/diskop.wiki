@@ -40,6 +40,9 @@ not addressable as blocks.
 
 ### VHD (Virtual Hard Disk)
 
+Fixed VHD reading is implemented in `VhdImage`; dynamic and differencing VHD
+reading remain planned.
+
 The legacy Microsoft virtual disk format. Variants include fixed, dynamic,
 and differencing disks. Important details:
 
