@@ -303,7 +303,7 @@ read-path work it hardens.
 - [x] Handle or explicitly reject external data files.
 - [x] Expose snapshot metadata read-only (mounting snapshots may be deferred).
 - [x] Detect and explicitly reject encryption (legacy AES and LUKS).
-- [ ] Expose block-device access.
+- [x] Expose block-device access.
 - [ ] Add corrupt and boundary fixtures.
 
 ### Technical considerations
