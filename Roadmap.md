@@ -233,7 +233,7 @@ read-path work it hardens.
 - [x] Decide and document VHDX log behavior: safe read-only replay or
       explicit rejection of dirty images.
 - [x] Expose virtual block access for both formats.
-- [ ] Enforce backing-chain depth limits and cycle detection.
+- [x] Enforce backing-chain depth limits and cycle detection.
 - [ ] Add synthetic fixed, dynamic, and differencing fixtures.
 
 ### Technical considerations
