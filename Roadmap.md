@@ -271,7 +271,7 @@ read-path work it hardens.
 - [x] Malformed images are rejected without panics.
 - [x] No backing file is opened without the caller's resolver.
 - [x] Dirty-log behavior is documented and tested.
-- [ ] Unsupported VHD/VHDX features return `Unsupported`.
+- [x] Unsupported VHD/VHDX features return `Unsupported`.
 
 ### Completion status
 
