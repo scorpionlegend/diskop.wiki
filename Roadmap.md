@@ -226,7 +226,7 @@ read-path work it hardens.
       resolver.
 - [x] Validate VHD footer checksum, disk type, geometry, and virtual size.
 - [x] Parse VHDX file identifier, headers, region table, and metadata items.
-- [ ] Validate VHDX checksums and sequence numbers.
+- [x] Validate VHDX checksums and sequence numbers.
 - [ ] Parse the VHDX BAT and block states (present, absent, zero, unmapped).
 - [ ] Support VHDX 512-byte and 4 KB logical sectors.
 - [ ] Handle VHDX differencing parent locators through the resolver.
