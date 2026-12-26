@@ -225,7 +225,7 @@ read-path work it hardens.
 - [x] Open differencing VHD images through a caller-provided backing
       resolver.
 - [x] Validate VHD footer checksum, disk type, geometry, and virtual size.
-- [ ] Parse VHDX file identifier, headers, region table, and metadata items.
+- [x] Parse VHDX file identifier, headers, region table, and metadata items.
 - [ ] Validate VHDX checksums and sequence numbers.
 - [ ] Parse the VHDX BAT and block states (present, absent, zero, unmapped).
 - [ ] Support VHDX 512-byte and 4 KB logical sectors.
