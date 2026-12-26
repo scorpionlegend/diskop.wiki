@@ -224,7 +224,7 @@ read-path work it hardens.
 - [x] Open dynamic VHD images (footer, dynamic header, BAT, sector bitmaps).
 - [x] Open differencing VHD images through a caller-provided backing
       resolver.
-- [ ] Validate VHD footer checksum, disk type, geometry, and virtual size.
+- [x] Validate VHD footer checksum, disk type, geometry, and virtual size.
 - [ ] Parse VHDX file identifier, headers, region table, and metadata items.
 - [ ] Validate VHDX checksums and sequence numbers.
 - [ ] Parse the VHDX BAT and block states (present, absent, zero, unmapped).
