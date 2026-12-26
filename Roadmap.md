@@ -295,7 +295,7 @@ read-path work it hardens.
 - [x] Parse and validate QCOW2 v2 and v3 headers.
 - [x] Respect compatible, autoclear, and incompatible feature bits; reject
       unknown incompatible features.
-- [ ] Implement L1/L2 cluster translation.
+- [x] Implement L1/L2 cluster translation.
 - [ ] Handle unallocated clusters (read as zeroes) and zero clusters.
 - [ ] Read compressed clusters (zlib first; zstd investigated).
 - [ ] Open backing files through the caller-provided resolver.
