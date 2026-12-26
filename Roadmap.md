@@ -229,7 +229,7 @@ read-path work it hardens.
 - [x] Validate VHDX checksums and sequence numbers.
 - [x] Parse the VHDX BAT and block states (present, absent, zero, unmapped).
 - [x] Support VHDX 512-byte and 4 KB logical sectors.
-- [ ] Handle VHDX differencing parent locators through the resolver.
+- [x] Handle VHDX differencing parent locators through the resolver.
 - [ ] Decide and document VHDX log behavior: safe read-only replay or
       explicit rejection of dirty images.
 - [ ] Expose virtual block access for both formats.
