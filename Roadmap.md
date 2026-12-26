@@ -302,7 +302,7 @@ read-path work it hardens.
 - [x] Support v3 extended L2 entries and subclusters.
 - [x] Handle or explicitly reject external data files.
 - [x] Expose snapshot metadata read-only (mounting snapshots may be deferred).
-- [ ] Detect and explicitly reject encryption (legacy AES and LUKS).
+- [x] Detect and explicitly reject encryption (legacy AES and LUKS).
 - [ ] Expose block-device access.
 - [ ] Add corrupt and boundary fixtures.
 
