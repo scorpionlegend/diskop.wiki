@@ -296,7 +296,7 @@ read-path work it hardens.
 - [x] Respect compatible, autoclear, and incompatible feature bits; reject
       unknown incompatible features.
 - [x] Implement L1/L2 cluster translation.
-- [ ] Handle unallocated clusters (read as zeroes) and zero clusters.
+- [x] Handle unallocated clusters (read as zeroes) and zero clusters.
 - [ ] Read compressed clusters (zlib first; zstd investigated).
 - [ ] Open backing files through the caller-provided resolver.
 - [ ] Support v3 extended L2 entries and subclusters.
