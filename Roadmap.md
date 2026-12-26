@@ -300,7 +300,7 @@ read-path work it hardens.
 - [x] Read compressed clusters (zlib first; zstd investigated).
 - [x] Open backing files through the caller-provided resolver.
 - [x] Support v3 extended L2 entries and subclusters.
-- [ ] Handle or explicitly reject external data files.
+- [x] Handle or explicitly reject external data files.
 - [ ] Expose snapshot metadata read-only (mounting snapshots may be deferred).
 - [ ] Detect and explicitly reject encryption (legacy AES and LUKS).
 - [ ] Expose block-device access.
