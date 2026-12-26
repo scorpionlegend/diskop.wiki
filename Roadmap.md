@@ -268,7 +268,7 @@ read-path work it hardens.
 ### Acceptance Criteria
 
 - [x] Block reads match the logical content for all synthetic variants.
-- [ ] Malformed images are rejected without panics.
+- [x] Malformed images are rejected without panics.
 - [ ] No backing file is opened without the caller's resolver.
 - [ ] Dirty-log behavior is documented and tested.
 - [ ] Unsupported VHD/VHDX features return `Unsupported`.
