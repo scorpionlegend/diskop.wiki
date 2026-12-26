@@ -232,7 +232,7 @@ read-path work it hardens.
 - [x] Handle VHDX differencing parent locators through the resolver.
 - [x] Decide and document VHDX log behavior: safe read-only replay or
       explicit rejection of dirty images.
-- [ ] Expose virtual block access for both formats.
+- [x] Expose virtual block access for both formats.
 - [ ] Enforce backing-chain depth limits and cycle detection.
 - [ ] Add synthetic fixed, dynamic, and differencing fixtures.
 
