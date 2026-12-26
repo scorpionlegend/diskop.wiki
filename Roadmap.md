@@ -234,7 +234,7 @@ read-path work it hardens.
       explicit rejection of dirty images.
 - [x] Expose virtual block access for both formats.
 - [x] Enforce backing-chain depth limits and cycle detection.
-- [ ] Add synthetic fixed, dynamic, and differencing fixtures.
+- [x] Add synthetic fixed, dynamic, and differencing fixtures.
 
 ### Technical considerations
 
